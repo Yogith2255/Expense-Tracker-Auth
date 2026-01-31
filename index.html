@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - {{ username }}</title>
+    
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+</head>
+
+<body class="p-4">
+    <div class="glass-card">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="mb-0">Welcome, {{ username }}!</h1>
+            <a href="/logout" class="btn btn-sm btn-danger">Logout</a>
+        </div>
+
+        <div class="dashboard">
+            <div class="left-panel">
+                <form id="expense-form" class="mb-4">
+                    <div class="form-group">
+                        <label for="expenseamount">Amount</label>
+                        <input type="number" id="expenseamount" class="form-control" placeholder="Enter amount" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <input type="text" id="category" class="form-control" placeholder="Enter category" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="text" id="date" class="form-control" placeholder="DD-MM-YYYY" pattern="\d{2}-\d{2}-\d{4}" required>
+                        <small class="text-light">Format: DD-MM-YYYY (e.g. 09-01-2026)</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Add Expense</button>
+                </form>
+
+                <h3>Total Expense</h3>
+                <p id="total">₹0</p>
+
+                <h3 class="mt-4">Expense Details</h3>
+                <div id="category-list"></div>
+            </div>
+
+            <div class="right-panel">
+                <h3 class="text-center">Insights</h3>
+                <div id="chart-area">
+                    <div class="empty-state">
+                        <h4>📊 Expense Insights</h4>
+                        <p>Add expenses to unlock spending visualization.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='index.js') }}"></script>
+</body>
+</html>
